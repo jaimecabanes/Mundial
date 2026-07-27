@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copa Mundial de Fútbol 2026</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #d69e2e;
+      --bg: #f7fafc;
+      --card-bg: #ffffff;
+      --text: #2d3748;
+      --text-muted: #718096;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: 2.5rem 1rem 1.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: 0.5px; }
+    header p { font-size: 1rem; opacity: 0.9; }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background-color: #edf2f7; color: var(--primary); }
+    .tab-btn.active { background-color: var(--primary); color: white; }
+
+    /* Container */
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 15px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headers */
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      border-bottom: 3px solid var(--accent);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    /* CALENDARIO */
+    .date-selector {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 10px 5px;
+      margin-bottom: 25px;
+      scrollbar-width: thin;
+    }
+    .date-btn {
+      flex: 0 0 auto;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+      transition: all 0.2s;
+    }
+    .date-btn:hover { border-color: var(--secondary); background: #ebf8ff; }
+    .date-btn.active { background: var(--secondary); color: white; border-color: var(--secondary); }
+    .date-btn .day { font-size: 0.8rem; text-transform: uppercase; }
+    .date-btn .number { font-size: 1.2rem; font-weight: bold; }
+
+    .match-list { display: grid; gap: 15px; }
+    .match-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 5px solid var(--secondary);
+    }
+    .match-stage { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+    .match-teams { display: flex; align-items: center; gap: 20px; font-size: 1.1rem; font-weight: 600; flex: 1; }
+    .team { display: flex; align-items: center; gap: 8px; flex: 1; }
+    .team.home { justify-content: flex-end; text-align: right; }
+    .team.away { justify-content: flex-start; text-align: left; }
+    .score {
+      background: var(--primary);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      min-width: 65px;
+      text-align: center;
+    }
+    .stadium { font-size: 0.8rem; color: var(--text-muted); text-align: right; }
+
+    /* TABLA DE GOLEADORES */
+    .scorers-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .scorers-table th, .scorers-table td { padding: 14px 18px; text-align: left; }
+    .scorers-table th { background-color: var(--primary); color: white; font-weight: 600; }
+    .scorers-table tr:nth-child(even) { background-color: #f8fafc; }
+    .scorers-table tr:hover { background-color: #edf2f7; }
+    .rank { font-weight: bold; color: var(--secondary); text-align: center; width: 50px; }
+    .player-cell { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .stat-badge {
+      background: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    /* PAÍSES / BANDERAS */
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 18px;
+    }
+    .country-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px 15px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid var(--border);
+    }
+    .country-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+      border-color: var(--secondary);
+    }
+    .flag-icon { font-size: 3rem; display: block; margin-bottom: 8px; }
+    .country-name { font-weight: bold; font-size: 1.05rem; color: var(--primary); }
+
+    /* MODAL PAÍS */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-card {
+      background: white;
+      border-radius: var(--radius);
+      width: 90%;
+      max-width: 420px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+      animation: popIn 0.25s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .close-btn {
+      position: absolute;
+      top: 12px; right: 16px;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .modal-header { text-align: center; margin-bottom: 20px; }
+    .modal-flag { font-size: 4rem; display: block; }
+    .modal-title { font-size: 1.6rem; color: var(--primary); margin-top: 5px; }
+    .fact-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .fact-item:last-child { border-bottom: none; }
+    .fact-label { font-weight: 600; color: var(--text-muted); }
+    .fact-value { font-weight: bold; color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .match-card { flex-direction: column; gap: 12px; text-align: center; }
+      .match-teams { flex-direction: column; gap: 8px; }
+      .team.home, .team.away { justify-content: center; text-align: center; }
+      .stadium { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏆 Copa Mundial de la FIFA 2026</h1>
+    <p>Calendario interactivo, tabla de goleadores e información de selecciones</p>
+  </header>
+
+  <nav>
+    <button class="tab-btn active" onclick="switchTab('calendario')">📅 Calendario</button>
+    <button class="tab-btn" onclick="switchTab('goleadores')">⚽ Goleadores</button>
+    <button class="tab-btn" onclick="switchTab('paises')">🏳️ Países</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- TAB 1: CALENDARIO -->
+    <section id="calendario" class="tab-content active">
+      <h2 class="section-title">Resultados por Día</h2>
+      
+      <!-- Selector de Fechas -->
+      <div class="date-selector" id="dateSelector"></div>
+
+      <!-- Lista de Partidos -->
+      <div class="match-list" id="matchList"></div>
+    </section>
+
+    <!-- TAB 2: TABLA DE GOLEADORES -->
+    <section id="goleadores" class="tab-content">
+      <h2 class="section-title">Tabla de Goleadores</h2>
+      <table class="scorers-table">
+        <thead>
+          <tr>
+            <th class="rank">#</th>
+            <th>Jugador</th>
+            <th>Selección</th>
+            <th>Goles</th>
+            <th>Asistencias</th>
+          </tr>
+        </thead>
+        <tbody id="scorersBody"></tbody>
+      </table>
+    </section>
+
+    <!-- TAB 3: PAÍSES PARTICIPANTES -->
+    <section id="paises" class="tab-content">
+      <h2 class="section-title">Países Participantes</h2>
+      <p style="margin-bottom: 20px; color: var(--text-muted);">Haz clic en cualquier país para ver datos clave de demografía e información general.</p>
+      <div class="country-grid" id="countryGrid"></div>
+    </section>
+
+  </div>
+
+  <!-- MODAL DE INFORMACIÓN DE PAÍS -->
+  <div class="modal-overlay" id="countryModal" onclick="closeModal(event)">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeModalDirect()">&times;</button>
+      <div class="modal-header">
+        <span class="modal-flag" id="modalFlag"></span>
+        <h3 class="modal-title" id="modalTitle"></h3>
+      </div>
+      <div id="modalDetails"></div>
+    </div>
+  </div>
+
+  <script>
+    // --- DATOS DE PARTIDOS ---
+    const matchesData = {
+      "2026-07-10": [
+        { stage: "Cuartos de final", home: "España", homeFlag: "🇪🇸", away: "Bélgica", awayFlag: "🇧🇪", score: "2 - 1", stadium: "Estadio SoFi, Los Ángeles" }
+      ],
+      "2026-07-11": [
+        { stage: "Cuartos de final", home: "Noruega", homeFlag: "🇳🇴", away: "Inglaterra", awayFlag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", score: "1 - 2", stadium: "Hard Rock Stadium, Miami" },
+        { stage: "Cuartos de final", home: "Argentina", homeFlag: "🇦🇷", away: "Suiza", awayFlag: "🇨🇭", score: "3 - 1", stadium: "Arrowhead Stadium, Kansas City" }
+      ],
+      "2026-07-14": [
+        { stage: "Semifinal", home: "Francia", homeFlag: "🇫🇷", away: "España", awayFlag: "🇪🇸", score: "0 - 2", stadium: "AT&T Stadium, Dallas" }
+      ],
+      "2026-07-15": [
+        { stage: "Semifinal", home: "Inglaterra", homeFlag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", away: "Argentina", awayFlag: "🇦🇷", score: "1 - 2", stadium: "Mercedes-Benz Stadium, Atlanta" }
+      ],
+      "2026-07-18": [
+        { stage: "Tercer Puesto", home: "Francia", homeFlag: "🇫🇷", away: "Inglaterra", awayFlag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", score: "4 - 6", stadium: "Hard Rock Stadium, Miami" }
+      ],
+      "2026-07-19": [
+        { stage: "Gran Final 🏆", home: "España", homeFlag: "🇪🇸", away: "Argentina", awayFlag: "🇦🇷", score: "1 - 0", stadium: "MetLife Stadium, Nueva York/Nueva Jersey" }
+      ]
+    };
+
+    // --- DATOS DE GOLEADORES ---
+    const scorersData = [
+      { rank: 1, name: "Kylian Mbappé", flag: "🇫🇷", team: "Francia", goals: 10, assists: 4 },
+      { rank: 2, name: "Lionel Messi", flag: "🇦🇷", team: "Argentina", goals: 8, assists: 3 },
+      { rank: 3, name: "Erling Haaland", flag: "🇳🇴", team: "Noruega", goals: 7, assists: 4 },
+      { rank: 4, name: "Jude Bellingham", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", team: "Inglaterra", goals: 7, assists: 2 },
+      { rank: 5, name: "Harry Kane", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", team: "Inglaterra", goals: 6, assists: 1 }
+    ];
+
+    // --- DATOS DE PAÍSES ---
+    const countriesData = [
+      { name: "España", flag: "🇪🇸", capital: "Madrid", population: "47.5 millones", language: "Español", continent: "Europa" },
+      { name: "Argentina", flag: "🇦🇷", capital: "Buenos Aires", population: "45.8 millones", language: "Español", continent: "América del Sur" },
+      { name: "Francia", flag: "🇫🇷", capital: "París", population: "67.8 millones", language: "Francés", continent: "Europa" },
+      { name: "Inglaterra", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", capital: "Londres", population: "56.5 millones", language: "Inglés", continent: "Europa" },
+      { name: "Bélgica", flag: "🇧🇪", capital: "Bruselas", population: "11.6 millones", language: "Neerlandés / Francés", continent: "Europa" },
+      { name: "Noruega", flag: "🇳🇴", capital: "Oslo", population: "5.4 millones", language: "Noruego", continent: "Europa" },
+      { name: "Marruecos", flag: "🇲🇦", capital: "Rabat", population: "37.5 millones", language: "Árabe / Amazigh", continent: "África" },
+      { name: "México", flag: "🇲🇽", capital: "Ciudad de México", population: "128.9 millones", language: "Español", continent: "América del Norte" }
+    ];
+
+    // --- NAVEGACIÓN POR PESTAÑAS ---
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      
+      document.getElementById(tabId).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    // --- RENDERIZAR CALENDARIO ---
+    function initCalendar() {
+      const selector = document.getElementById('dateSelector');
+      const dates = Object.keys(matchesData);
+      
+      dates.forEach((dateStr, idx) => {
+        const d = new Date(dateStr + 'T00:00:00');
+        const dayName = d.toLocaleDateString('es-ES', { weekday: 'short' });
+        const dayNum = d.getDate();
+        const monthName = d.toLocaleDateString('es-ES', { month: 'short' });
+
+        const btn = document.createElement('button');
+        btn.className = `date-btn ${idx === dates.length - 1 ? 'active' : ''}`;
+        btn.onclick = () => selectDate(dateStr, btn);
+        btn.innerHTML = `
+          <div class="day">${dayName}</div>
+          <div class="number">${dayNum} ${monthName}</div>
+        `;
+        selector.appendChild(btn);
+      });
+
+      // Mostrar por defecto la fecha final
+      renderMatches(dates[dates.length - 1]);
+    }
+
+    function selectDate(dateStr, btnElement) {
+      document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
+      btnElement.classList.add('active');
+      renderMatches(dateStr);
+    }
+
+    function renderMatches(dateStr) {
+      const container = document.getElementById('matchList');
+      container.innerHTML = '';
+      const list = matchesData[dateStr] || [];
+
+      list.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'match-card';
+        card.innerHTML = `
+          <div>
+            <div class="match-stage">${m.stage}</div>
+            <div class="stadium">📍 ${m.stadium}</div>
+          </div>
+          <div class="match-teams">
+            <div class="team home">
+              <span>${m.home}</span>
+              <span style="font-size:1.4rem;">${m.homeFlag}</span>
+            </div>
+            <div class="score">${m.score}</div>
+            <div class="team away">
+              <span style="font-size:1.4rem;">${m.awayFlag}</span>
+              <span>${m.away}</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // --- RENDERIZAR GOLEADORES ---
+    function initScorers() {
+      const tbody = document.getElementById('scorersBody');
+      tbody.innerHTML = '';
+      scorersData.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="rank">${s.rank}</td>
+          <td>
+            <div class="player-cell">
+              <span>${s.flag}</span>
+              <span>${s.name}</span>
+            </div>
+          </td>
+          <td>${s.team}</td>
+          <td><span class="stat-badge">${s.goals}</span></td>
+          <td>${s.assists}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // --- RENDERIZAR PAÍSES ---
+    function initCountries() {
+      const grid = document.getElementById('countryGrid');
+      grid.innerHTML = '';
+      countriesData.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'country-card';
+        card.onclick = () => openCountryModal(c);
+        card.innerHTML = `
+          <span class="flag-icon">${c.flag}</span>
+          <div class="country-name">${c.name}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // --- MODAL PAÍS ---
+    function openCountryModal(country) {
+      document.getElementById('modalFlag').textContent = country.flag;
+      document.getElementById('modalTitle').textContent = country.name;
+      document.getElementById('modalDetails').innerHTML = `
+        <div class="fact-item"><span class="fact-label">Capital:</span> <span class="fact-value">${country.capital}</span></div>
+        <div class="fact-item"><span class="fact-label">Población:</span> <span class="fact-value">${country.population}</span></div>
+        <div class="fact-item"><span class="fact-label">Idioma oficial:</span> <span class="fact-value">${country.language}</span></div>
+        <div class="fact-item"><span class="fact-label">Continente:</span> <span class="fact-value">${country.continent}</span></div>
+      `;
+      document.getElementById('countryModal').classList.add('active');
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'countryModal') {
+        document.getElementById('countryModal').classList.remove('active');
+      }
+    }
+
+    function closeModalDirect() {
+      document.getElementById('countryModal').classList.remove('active');
+    }
+
+    // Inicializar todo al cargar la página
+    window.onload = () => {
+      initCalendar();
+      initScorers();
+      initCountries();
+    };
+  </script>
+</body>
+</html>
+
+
