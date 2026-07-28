@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Canadá 2026 · Roadtrip Planner 3.0 Pro</title>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<style>
+:root { --ink:#102033; --muted:#667085; --bg:#f4f7fb; --panel:#fff; --line:#e5e9f0; --teal:#0f766e; --teal2:#14b8a6; --amber:#f59e0b; --blue:#2563eb; --rose:#f43f5e; --shadow:0 20px 55px rgba(15,23,42,.14); --radius:24px; }
+* { box-sizing:border-box; } html { scroll-behavior:smooth; } body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+a { color:inherit; text-decoration:none; } button { font:inherit; } .shell { width:min(1240px,calc(100% - 32px)); margin:0 auto; }
+.hero { min-height:600px; color:#fff; display:grid; align-items:end; position:relative; overflow:hidden; border-bottom-left-radius:38px; border-bottom-right-radius:38px; background:linear-gradient(110deg,rgba(2,44,34,.88),rgba(15,23,42,.62)),url('https://images.unsplash.com/photo-1587381419916-78fc843a36f8?auto=format&fit=crop&w=2300&q=85') center/cover; }
+.hero::after { content:""; position:absolute; inset:auto 0 0; height:160px; background:linear-gradient(0deg,rgba(244,247,251,1),rgba(244,247,251,0)); } .hero-inner { position:relative; z-index:2; padding:72px 0 104px; max-width:980px; }
+.kicker { display:inline-flex; gap:10px; align-items:center; padding:10px 14px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.12); backdrop-filter:blur(10px); border-radius:999px; font-weight:900; font-size:.92rem; margin-bottom:18px; }
+h1 { font-size:clamp(2.7rem,7vw,6rem); line-height:.92; letter-spacing:-.075em; margin:0 0 18px; } .hero p { max-width:810px; color:rgba(255,255,255,.9); font-size:clamp(1.05rem,2vw,1.28rem); line-height:1.6; margin:0 0 26px; }
+.row { display:flex; flex-wrap:wrap; gap:12px; } .btn { border:0; border-radius:999px; padding:13px 18px; background:#fff; color:#0f172a; font-weight:950; display:inline-flex; align-items:center; gap:9px; box-shadow:0 14px 34px rgba(0,0,0,.18); cursor:pointer; transition:.2s ease; } .btn:hover { transform:translateY(-2px); } .btn.ghost { background:rgba(255,255,255,.13); color:white; border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(10px); } .btn.small { padding:9px 12px; font-size:.88rem; }
+.metrics { margin-top:-58px; position:relative; z-index:4; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; } .metric { background:rgba(255,255,255,.93); border:1px solid rgba(255,255,255,.75); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); backdrop-filter:blur(12px); } .metric small { color:var(--muted); font-weight:900; } .metric strong { display:block; margin-top:8px; font-size:1.35rem; letter-spacing:-.035em; }
+section { padding:52px 0; } .section-head { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:22px; } h2 { margin:0; font-size:clamp(1.8rem,4vw,3rem); letter-spacing:-.055em; } .sub { margin:8px 0 0; line-height:1.55; color:var(--muted); max-width:760px; }
+.panel { background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; } .panel-pad { padding:20px; }
+.route-pro { display:grid; grid-template-columns:1.22fr .78fr; gap:18px; align-items:stretch; } .graphic-route { padding:24px; background:linear-gradient(135deg,#ecfeff,#fff 48%,#eff6ff); min-height:520px; } .route-track { display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center; } .route-node { width:150px; min-height:138px; border:1px solid rgba(15,118,110,.2); background:rgba(255,255,255,.86); border-radius:24px; padding:14px; box-shadow:0 12px 30px rgba(15,23,42,.08); position:relative; cursor:pointer; transition:.2s ease; } .route-node:hover { transform:translateY(-4px); box-shadow:0 20px 40px rgba(15,23,42,.13); border-color:var(--teal2); } .route-node .emoji { width:48px; height:48px; border-radius:17px; display:grid; place-items:center; background:linear-gradient(135deg,var(--teal),var(--blue)); color:#fff; font-size:1.45rem; margin-bottom:10px; } .route-node strong { display:block; letter-spacing:-.03em; } .route-node span { display:block; color:var(--muted); font-size:.82rem; margin-top:5px; line-height:1.35; } .route-arrow { color:var(--teal); font-weight:950; font-size:1.75rem; } .route-side { padding:18px; max-height:560px; overflow:auto; }
+.stop { width:100%; border:1px solid var(--line); background:#fff; border-radius:18px; padding:13px; text-align:left; margin-bottom:10px; cursor:pointer; display:grid; grid-template-columns:44px 1fr; gap:12px; transition:.2s ease; } .stop:hover { transform:translateY(-2px); border-color:rgba(20,184,166,.55); background:#f0fdfa; } .stop-num { width:44px; height:44px; border-radius:15px; background:linear-gradient(135deg,var(--teal),var(--blue)); color:#fff; display:grid; place-items:center; font-weight:950; } .stop h3 { margin:0 0 4px; font-size:1rem; } .stop p { margin:0; color:var(--muted); font-size:.88rem; line-height:1.35; }
+.timeline { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(220px,1fr); gap:14px; overflow:auto; padding:4px 2px 10px; } .time-card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px; box-shadow:0 10px 24px rgba(15,23,42,.07); } .time-card b { display:block; margin-bottom:6px; } .time-card span { color:var(--muted); font-size:.9rem; line-height:1.4; } .time-icon { font-size:1.5rem; margin-bottom:8px; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 18px; } .chip { border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:999px; padding:9px 13px; cursor:pointer; font-weight:900; } .chip.active,.chip:hover { background:var(--teal); color:#fff; border-color:var(--teal); }
+.calendar { display:grid; grid-template-columns:repeat(7,1fr); gap:12px; } .weekday { color:var(--muted); font-weight:950; text-transform:uppercase; letter-spacing:.08em; font-size:.8rem; padding:0 4px; } .empty { min-height:150px; border:1px dashed #d7dee8; background:rgba(255,255,255,.55); border-radius:22px; } .day { border:0; min-height:185px; padding:0; border-radius:22px; overflow:hidden; background:#fff; text-align:left; box-shadow:0 10px 28px rgba(15,23,42,.08); cursor:pointer; border:1px solid var(--line); transition:.2s ease; } .day:hover { transform:translateY(-4px); box-shadow:0 22px 46px rgba(15,23,42,.16); } .day-img { height:88px; background-size:cover; background-position:center; position:relative; } .day-img::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.52)); } .day-date { position:absolute; left:12px; bottom:10px; z-index:1; color:#fff; font-weight:950; display:flex; align-items:baseline; gap:5px; } .day-date b { font-size:1.75rem; line-height:1; } .day-body { padding:13px; } .day-place { font-weight:950; line-height:1.2; margin-bottom:7px; } .day-hotel { color:var(--muted); font-size:.84rem; line-height:1.35; min-height:34px; } .badge { display:inline-flex; margin-top:10px; padding:6px 9px; border-radius:999px; background:#ecfeff; color:#155e75; font-weight:950; font-size:.72rem; }
+.legs { display:grid; gap:10px; } .leg { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; padding:14px; border:1px solid var(--line); border-radius:18px; background:#fff; } .leg small { color:var(--muted); font-weight:900; } .leg strong { display:block; margin-top:4px; } .leg em { color:var(--teal); font-style:normal; font-weight:950; white-space:nowrap; }
+.gallery { display:grid; grid-template-columns:2fr 1fr 1fr; gap:14px; } .photo-card { min-height:230px; background-size:cover; background-position:center; border-radius:24px; overflow:hidden; position:relative; box-shadow:var(--shadow); cursor:pointer; } .photo-card::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6)); } .photo-card span { position:absolute; z-index:1; left:18px; bottom:16px; color:#fff; font-weight:950; text-shadow:0 2px 10px rgba(0,0,0,.5); }
+.check-groups { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; } .check-card { background:#fff; border:1px solid var(--line); border-radius:22px; padding:18px; box-shadow:0 10px 24px rgba(15,23,42,.06); } .check-card h3 { margin:0 0 12px; } .check { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-top:1px solid #eef2f7; color:#334155; } .check:first-of-type { border-top:0; } .check input { margin-top:3px; accent-color:var(--teal); }
+.drawer { position:fixed; inset:0; z-index:100; background:rgba(15,23,42,.58); display:none; justify-content:flex-end; } .drawer.open { display:flex; } .sheet { width:min(780px,100%); height:100%; background:#fff; overflow:auto; box-shadow:-22px 0 60px rgba(0,0,0,.25); animation:slide .22s ease; } @keyframes slide { from { transform:translateX(20px); opacity:.4; } to { transform:translateX(0); opacity:1; } } .sheet-hero { min-height:280px; background-size:cover; background-position:center; color:#fff; position:relative; padding:26px; display:flex; flex-direction:column; justify-content:flex-end; } .sheet-hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72)); } .close { position:absolute; right:18px; top:18px; z-index:2; border:0; border-radius:50%; width:44px; height:44px; background:rgba(255,255,255,.18); color:#fff; font-size:1.35rem; cursor:pointer; } .sheet-title { position:relative; z-index:1; } .sheet-title h2 { color:#fff; font-size:clamp(2rem,5vw,3.2rem); } .sheet-title p { margin:8px 0 0; color:rgba(255,255,255,.88); } .sheet-body { padding:26px; display:grid; gap:20px; } .info-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; } .info { border:1px solid var(--line); border-radius:18px; padding:16px; background:#fbfdff; } .info small { display:block; color:var(--muted); font-weight:950; text-transform:uppercase; letter-spacing:.07em; margin-bottom:8px; } .info strong { line-height:1.35; } .activity { border-left:5px solid var(--amber); background:#fffbeb; padding:16px; border-radius:18px; line-height:1.65; } ul { margin:0; padding-left:20px; line-height:1.7; } footer { text-align:center; color:var(--muted); padding:42px 0 62px; }
+@media(max-width:1000px) { .metrics{grid-template-columns:repeat(2,1fr)} .route-pro{grid-template-columns:1fr} .gallery{grid-template-columns:1fr 1fr} .photo-card:first-child{grid-column:1/-1} .check-groups{grid-template-columns:1fr} }
+@media(max-width:720px) { .hero{min-height:660px;border-bottom-left-radius:26px;border-bottom-right-radius:26px} .metrics{grid-template-columns:1fr;margin-top:-44px} .section-head{display:block} .calendar{grid-template-columns:1fr} .weekday,.empty{display:none} .day{min-height:auto} .gallery{grid-template-columns:1fr} .info-grid{grid-template-columns:1fr} .leg{grid-template-columns:1fr} .route-track{display:grid;grid-template-columns:1fr} .route-node{width:100%} .route-arrow{transform:rotate(90deg); justify-self:center} }
+</style>
+</head>
+<body>
+<header class="hero"><div class="shell hero-inner"><div class="kicker">🇨🇦 Canadá 2026 · Planning 3.0 Pro</div><h1>Roadtrip visual por Canadá</h1><p>Versión basada en la V2.1, manteniendo calendario, fotos, timeline, distancias, checklist, galería, filtros y detalle por día. Se elimina únicamente el mapa interactivo y se sustituye por una ruta gráfica sin dependencias externas.</p><div class="row"><a class="btn" href="#ruta-grafica">🧭 Ruta gráfica</a><a class="btn ghost" href="#calendario">📅 Calendario</a><a class="btn ghost" href="#checklist">✅ Checklist</a></div></div></header>
+<main class="shell">
+<div class="metrics"><div class="metric"><small>Duración</small><strong>18 días</strong></div><div class="metric"><small>Ruta</small><strong>Vancouver → Rockies</strong></div><div class="metric"><small>Zonas</small><strong>BC + Alberta</strong></div><div class="metric"><small>Mapa</small><strong>Eliminado</strong></div></div>
+<section id="ruta-grafica"><div class="section-head"><div><h2>Ruta gráfica del viaje</h2><p class="sub">Sustituye al mapa interactivo. Mantiene la navegación por etapas y abre el detalle del día desde el panel lateral.</p></div><a id="fullRoute" class="btn" target="_blank" rel="noopener">Abrir ruta completa en Google Maps</a></div><div class="route-pro"><div class="panel graphic-route"><div class="route-track" id="graphicRoute"></div></div><aside class="panel route-side" id="routePanel"></aside></div></section>
+<section id="timeline"><div class="section-head"><div><h2>Timeline de estancias</h2><p class="sub">Agrupación práctica por alojamiento/zona para entender el viaje de un vistazo.</p></div></div><div class="timeline" id="stayTimeline"></div></section>
+<section id="calendario"><div class="section-head"><div><h2>Calendario del viaje</h2><p class="sub">Filtra por zona o haz clic en un día para abrir el detalle completo.</p></div></div><div class="controls" id="filters"></div><div class="calendar" id="calendar"></div></section>
+<section id="distancias"><div class="section-head"><div><h2>Distancias orientativas</h2><p class="sub">Estimaciones útiles para planificar conducción. Verifica siempre en Google Maps el día anterior por tráfico, obras y ferries.</p></div></div><div class="legs" id="legs"></div></section>
+<section id="galeria"><div class="section-head"><div><h2>Galería visual</h2><p class="sub">Fotos de ambiente para identificar rápidamente las etapas principales.</p></div></div><div class="gallery" id="gallery"></div></section>
+<section id="checklist"><div class="section-head"><div><h2>Checklist rápida</h2><p class="sub">Checklist agrupada por categorías, con estado guardado automáticamente en este navegador.</p></div><button class="btn" id="resetChecklist">Reset checklist</button></div><div class="check-groups" id="checklistBox"></div></section>
+</main>
+<footer>Archivo HTML único · V3.0 Pro · Sin Leaflet ni OpenStreetMap · Mantiene funciones V2.1.</footer>
+<div class="drawer" id="drawer" aria-hidden="true"><article class="sheet" role="dialog" aria-modal="true"><div class="sheet-hero" id="sheetHero"><button class="close" id="closeDrawer" aria-label="Cerrar">×</button><div class="sheet-title"><h2 id="sheetTitle"></h2><p id="sheetMeta"></p></div></div><div class="sheet-body"><div class="info-grid"><div class="info"><small>Lugar</small><strong id="sheetPlace"></strong></div><div class="info"><small>Alojamiento</small><strong id="sheetHotel"></strong></div></div><div class="row"><a class="btn" id="sheetHotelWeb" target="_blank" rel="noopener">🏨 Web hotel</a><a class="btn" id="sheetHotelMap" target="_blank" rel="noopener">📍 Google Maps</a><a class="btn" id="sheetNavigate" target="_blank" rel="noopener">🚗 Navegar</a></div><div><h3>Actividades previstas</h3><div class="activity" id="sheetActivity"></div></div><div><h3>Sitios de interés</h3><ul id="sheetInterests"></ul></div></div></article></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const tripData = [{"date": "2026-07-31", "label": "31 Julio", "day": 31, "month": "Jul", "place": "Vancouver", "zone": "Vancouver", "hotel": "Carey Centre on UBC Campus", "hotelWeb": "http://suitesatubc.com/", "hotelMap": "https://maps.app.goo.gl/TkwSKX6QrL2PkUiE9", "activity": "Volar PMI - Vancouver. Salida PMI: 14:15. Llegada Vancouver: 18:55.", "interests": ["UBC Rose Garden", "Museum of Anthropology at UBC", "Pacific Spirit Regional Park"], "photo": "https://images.unsplash.com/photo-1559511260-66a654ae982a?auto=format&fit=crop&w=1400&q=80", "type": "Vuelo", "icon": "✈️"}, {"date": "2026-08-01", "label": "1 Agosto", "day": 1, "month": "Ago", "place": "Parksville, Isla de Vancouver", "zone": "Isla Vancouver", "hotel": "Hotel Feng BW Signature Collection", "hotelWeb": "https://www.bestwestern.com/en_US/book/hotel-rooms.62153.html?iata=00171880&ssob=BLBWI0004G&cid=BLBWI0004G:google:gmb:62153", "hotelMap": "https://maps.app.goo.gl/HsjH9SvbQZdtvo8P8", "activity": "1) Recoger vehículo. 2) Vancouver a Isla de Vancouver en ferry Tsawwassen → Nanaimo. 3) Kinsol Trestle.", "interests": ["Kinsol Trestle", "Parksville Beach", "Rathtrevor Beach Provincial Park"], "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80", "type": "Ferry + coche", "icon": "⛴️"}, {"date": "2026-08-02", "label": "2 Agosto", "day": 2, "month": "Ago", "place": "Ucluelet", "zone": "Isla Vancouver", "hotel": "Hot Tub · Spacious Cabin w/ Views on Terrace Beach", "hotelWeb": "http://www.terracebeachresort.ca/", "hotelMap": "https://maps.app.goo.gl/iibnpPPXFuEsaTF97", "activity": "1) Cathedral Grove. 2) Trail en la zona.", "interests": ["Cathedral Grove", "Terrace Beach", "Wild Pacific Trail"], "photo": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80", "type": "Naturaleza", "icon": "🌲"}, {"date": "2026-08-03", "label": "3 Agosto", "day": 3, "month": "Ago", "place": "Ucluelet", "zone": "Isla Vancouver", "hotel": "Hot Tub · Spacious Cabin w/ Views on Terrace Beach", "hotelWeb": "http://www.terracebeachresort.ca/", "hotelMap": "https://maps.app.goo.gl/iibnpPPXFuEsaTF97", "activity": "1) Tour de osos a las 09:00. 2) Willowbrae Trail.", "interests": ["Willowbrae Trail", "Pacific Rim National Park Reserve", "Amphitrite Point Lighthouse"], "photo": "https://images.unsplash.com/photo-1517639493569-5666a7b2f494?auto=format&fit=crop&w=1400&q=80", "type": "Fauna", "icon": "🐻"}, {"date": "2026-08-04", "label": "4 Agosto", "day": 4, "month": "Ago", "place": "Ucluelet", "zone": "Isla Vancouver", "hotel": "Hot Tub · Spacious Cabin w/ Views on Terrace Beach", "hotelWeb": "http://www.terracebeachresort.ca/", "hotelMap": "https://maps.app.goo.gl/iibnpPPXFuEsaTF97", "activity": "1) Avistamiento de ballenas: 04:30. 2) Rainforest Trail.", "interests": ["Rainforest Trail", "Long Beach", "Ucluelet Aquarium"], "photo": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=80", "type": "Fauna", "icon": "🐋"}, {"date": "2026-08-05", "label": "5 Agosto", "day": 5, "month": "Ago", "place": "Victoria", "zone": "Isla Vancouver", "hotel": "Inn at Laurel Point", "hotelWeb": "https://www.laurelpoint.com/", "hotelMap": "https://maps.app.goo.gl/JfL5DH173tgtoCDx6", "activity": "Scenic drive hacia Victoria.", "interests": ["Inner Harbour", "Royal BC Museum", "Fisherman's Wharf Park"], "photo": "https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1400&q=80", "type": "Ruta", "icon": "🚗"}, {"date": "2026-08-06", "label": "6 Agosto", "day": 6, "month": "Ago", "place": "Vancouver", "zone": "Vancouver", "hotel": "Gage Suites at UBC", "hotelWeb": "http://suitesatubc.com/", "hotelMap": "https://maps.app.goo.gl/TkwSKX6QrL2PkUiE9", "activity": "Isla de Vancouver → Vancouver.", "interests": ["Granville Island", "Kitsilano Beach", "UBC Botanical Garden"], "photo": "https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1400&q=80", "type": "Ferry + coche", "icon": "⛴️"}, {"date": "2026-08-07", "label": "7 Agosto", "day": 7, "month": "Ago", "place": "Vancouver", "zone": "Vancouver", "hotel": "Gage Suites at UBC", "hotelWeb": "http://suitesatubc.com/", "hotelMap": "https://maps.app.goo.gl/TkwSKX6QrL2PkUiE9", "activity": "Día en Vancouver: museos.", "interests": ["Museum of Anthropology", "Science World", "Vancouver Art Gallery"], "photo": "https://images.unsplash.com/photo-1559511260-66a654ae982a?auto=format&fit=crop&w=1400&q=80", "type": "Ciudad", "icon": "🏙️"}, {"date": "2026-08-08", "label": "8 Agosto", "day": 8, "month": "Ago", "place": "Banff NP, Castle Junction", "zone": "Banff", "hotel": "Castle Mountain Chalets", "hotelWeb": "https://www.castlemountain.com/", "hotelMap": "https://maps.app.goo.gl/suFvhNeNNCDM3CkV6", "activity": "Volar Vancouver - Calgary (11:45 → 14:15). Alquilar furgo y traslado a Banff NP.", "interests": ["Castle Mountain Viewpoint", "Bow Valley Parkway", "Banff Town"], "photo": "https://images.unsplash.com/photo-1587381419916-78fc843a36f8?auto=format&fit=crop&w=1400&q=80", "type": "Vuelo + coche", "icon": "✈️"}, {"date": "2026-08-09", "label": "9 Agosto", "day": 9, "month": "Ago", "place": "Banff NP, Castle Junction", "zone": "Banff", "hotel": "Castle Mountain Chalets", "hotelWeb": "https://www.castlemountain.com/", "hotelMap": "https://maps.app.goo.gl/suFvhNeNNCDM3CkV6", "activity": "1) Johnston Canyon, Lower Falls. 2) Tunnel Mountain Trail opcional. Alternativa si llueve: Cave and Basin National Historic Site.", "interests": ["Johnston Canyon", "Tunnel Mountain", "Cave and Basin National Historic Site"], "photo": "https://images.unsplash.com/photo-1590287935483-fd46fc34a36a?auto=format&fit=crop&w=1400&q=80", "type": "Trail", "icon": "🥾"}, {"date": "2026-08-10", "label": "10 Agosto", "day": 10, "month": "Ago", "place": "Banff NP, Castle Junction", "zone": "Banff", "hotel": "Castle Mountain Chalets", "hotelWeb": "https://www.castlemountain.com/", "hotelMap": "https://maps.app.goo.gl/suFvhNeNNCDM3CkV6", "activity": "1) Moraine Lake. 2) Lake Louise. 3) Trail en la zona.", "interests": ["Moraine Lake", "Lake Louise", "Fairview Lookout Trail"], "photo": "https://images.unsplash.com/photo-1539667547529-84c607280d20?auto=format&fit=crop&w=1400&q=80", "type": "Lagos", "icon": "🏞️"}, {"date": "2026-08-11", "label": "11 Agosto", "day": 11, "month": "Ago", "place": "Banff NP, Castle Junction", "zone": "Banff", "hotel": "Castle Mountain Chalets", "hotelWeb": "https://www.castlemountain.com/", "hotelMap": "https://maps.app.goo.gl/suFvhNeNNCDM3CkV6", "activity": "1) Scenic drive. 2) Peyto Lake. 3) Glaciar.", "interests": ["Peyto Lake", "Icefields Parkway", "Bow Lake"], "photo": "https://images.unsplash.com/photo-1620257140290-e057c6151e0b?auto=format&fit=crop&w=1400&q=80", "type": "Ruta escénica", "icon": "🚗"}, {"date": "2026-08-12", "label": "12 Agosto", "day": 12, "month": "Ago", "place": "Jasper NP", "zone": "Jasper", "hotel": "Overlander Mountain Lodge", "hotelWeb": "http://www.overlandermountainlodge.com/", "hotelMap": "https://maps.app.goo.gl/oJHZ4njJkMi1hpRz9", "activity": "1) Paseo por el glaciar. 2) Wilcox Pass Trailhead.", "interests": ["Athabasca Glacier", "Wilcox Pass Trailhead", "Columbia Icefield Skywalk"], "photo": "https://images.unsplash.com/photo-1516655855035-d5215bcb5604?auto=format&fit=crop&w=1400&q=80", "type": "Glaciar", "icon": "🧊"}, {"date": "2026-08-13", "label": "13 Agosto", "day": 13, "month": "Ago", "place": "Jasper NP", "zone": "Jasper", "hotel": "Fairmont Jasper Park Lodge", "hotelWeb": "https://www.fairmont.com/jasper?goto=fiche_hotel&code_hotel=A562&merchantid=seo-maps-CA-A562&sourceid=aw-cen&utm_medium=seo%20maps&utm_source=google%20Maps&utm_campaign=seo%20maps", "hotelMap": "https://maps.app.goo.gl/zzu3sPRA4NfBEtW7A", "activity": "1) Scenic drive. 2) Valley of the Five Lakes Trailheads.", "interests": ["Valley of the Five Lakes", "Lac Beauvert", "Jasper townsite"], "photo": "https://images.unsplash.com/photo-1565015931955-2febbbdef4b5?auto=format&fit=crop&w=1400&q=80", "type": "Trail", "icon": "🥾"}, {"date": "2026-08-14", "label": "14 Agosto", "day": 14, "month": "Ago", "place": "Jasper NP", "zone": "Jasper", "hotel": "Fairmont Jasper Park Lodge", "hotelWeb": "https://www.fairmont.com/jasper?goto=fiche_hotel&code_hotel=A562&merchantid=seo-maps-CA-A562&sourceid=aw-cen&utm_medium=seo%20maps&utm_source=google%20Maps&utm_campaign=seo%20maps", "hotelMap": "https://maps.app.goo.gl/zzu3sPRA4NfBEtW7A", "activity": "1) Jasper SkyTram. 2) Lagos Annette, Edith, Pyramid Lake, Whistlers.", "interests": ["Jasper SkyTram", "Pyramid Lake", "Lake Annette"], "photo": "https://images.unsplash.com/photo-1635163422511-30e5af79eb41?auto=format&fit=crop&w=1400&q=80", "type": "Montaña", "icon": "🚠"}, {"date": "2026-08-15", "label": "15 Agosto", "day": 15, "month": "Ago", "place": "Calgary", "zone": "Calgary", "hotel": "Hilton Garden Inn Calgary Airport", "hotelWeb": "https://www.hilton.com/en/hotels/yycahgi-hilton-garden-inn-calgary-airport/?SEO_id=GMB-AMER-GI-YYCAHGI", "hotelMap": "https://maps.app.goo.gl/rgWwhN5kBXwrcp3Q9", "activity": "Vuelta a Calgary.", "interests": ["Calgary Tower", "Prince's Island Park", "TELUS Spark Science Centre"], "photo": "https://images.unsplash.com/photo-1600794057233-5e63918d628a?auto=format&fit=crop&w=1400&q=80", "type": "Ciudad", "icon": "🏙️"}, {"date": "2026-08-16", "label": "16 Agosto", "day": 16, "month": "Ago", "place": "Vancouver", "zone": "Vancouver", "hotel": "Gage Suites at UBC", "hotelWeb": "http://suitesatubc.com/", "hotelMap": "https://maps.app.goo.gl/TkwSKX6QrL2PkUiE9", "activity": "Volar Calgary - Vancouver (14:05 → 14:40).", "interests": ["Stanley Park", "Canada Place", "English Bay"], "photo": "https://images.unsplash.com/photo-1559511260-66a654ae982a?auto=format&fit=crop&w=1400&q=80", "type": "Vuelo", "icon": "✈️"}, {"date": "2026-08-17", "label": "17 Agosto", "day": 17, "month": "Ago", "place": "Vancouver / Palma", "zone": "Regreso", "hotel": "Casa", "hotelWeb": "https://www.google.com/search?q=Palma+de+Mallorca", "hotelMap": "https://www.google.com/maps/search/?api=1&query=Palma+de+Mallorca", "activity": "Volar Vancouver - PMI. Salida 21:10. Llegada 19:35, según dato original: 28 Agosto.", "interests": ["Vancouver Airport", "Último paseo por Vancouver", "Regreso a casa"], "photo": "https://images.unsplash.com/photo-1559511260-66a654ae982a?auto=format&fit=crop&w=1400&q=80", "type": "Regreso", "icon": "🏠"}];
+  const routeNodes = [{"name": "PMI", "meta": "Salida", "icon": "✈️"}, {"name": "Vancouver", "meta": "UBC / llegada", "icon": "🏙️"}, {"name": "Parksville", "meta": "Ferry + coche", "icon": "⛴️"}, {"name": "Ucluelet", "meta": "Osos + ballenas", "icon": "🐻"}, {"name": "Victoria", "meta": "Scenic drive", "icon": "🚗"}, {"name": "Vancouver", "meta": "Museos", "icon": "🏛️"}, {"name": "Calgary", "meta": "Vuelo + furgo", "icon": "✈️"}, {"name": "Banff", "meta": "Lagos + trails", "icon": "🏔️"}, {"name": "Jasper", "meta": "Glaciar + SkyTram", "icon": "🧊"}, {"name": "Calgary", "meta": "Regreso furgo", "icon": "🚗"}, {"name": "Vancouver", "meta": "Última noche", "icon": "🏙️"}, {"name": "PMI", "meta": "Vuelta", "icon": "🏠"}];
+  const routeLegs = [{"from": "Vancouver", "to": "Parksville", "mode": "Ferry + coche", "distance": "~115 km + ferry", "time": "~3h 30m"}, {"from": "Parksville", "to": "Ucluelet", "mode": "Coche", "distance": "~160 km", "time": "~2h 30m"}, {"from": "Ucluelet", "to": "Victoria", "mode": "Coche", "distance": "~290 km", "time": "~4h 15m"}, {"from": "Victoria", "to": "Vancouver", "mode": "Ferry + coche", "distance": "~115 km + ferry", "time": "~3h 30m"}, {"from": "Calgary", "to": "Castle Junction", "mode": "Coche", "distance": "~145 km", "time": "~1h 45m"}, {"from": "Castle Junction", "to": "Jasper East", "mode": "Coche", "distance": "~335 km", "time": "~4h 15m"}, {"from": "Jasper", "to": "Calgary", "mode": "Coche", "distance": "~415 km", "time": "~5h"}];
+  const stays = [{"title": "Vancouver UBC", "dates": "31 Jul, 6-7 Ago, 16 Ago", "hotel": "Carey Centre / Gage Suites at UBC", "nights": "4 noches", "icon": "🏙️"}, {"title": "Isla Vancouver", "dates": "1-5 Ago", "hotel": "Parksville, Ucluelet y Victoria", "nights": "5 noches", "icon": "🌲"}, {"title": "Banff NP", "dates": "8-11 Ago", "hotel": "Castle Mountain Chalets", "nights": "4 noches", "icon": "🏔️"}, {"title": "Jasper NP", "dates": "12-14 Ago", "hotel": "Overlander + Fairmont Jasper Park Lodge", "nights": "3 noches", "icon": "🧊"}, {"title": "Calgary", "dates": "15 Ago", "hotel": "Hilton Garden Inn Calgary Airport", "nights": "1 noche", "icon": "🏙️"}];
+  const checklist = {"Documentación": ["Pasaportes", "eTA / requisitos de entrada si aplica", "Permiso de conducir", "Seguro de viaje", "Reservas de hoteles"], "Transporte": ["Reserva coche / furgo", "Ferry Tsawwassen → Nanaimo", "Vuelos impresos o en móvil", "Carnet de conducir internacional si aplica", "Cargadores de coche"], "Rockies & trails": ["Calzado de trail", "Chubasquero", "Capas de abrigo", "Botella reutilizable", "Protección solar", "Repelente de insectos"], "Tecnología": ["Powerbank", "Cables USB", "Mapas offline", "Prismáticos", "Cámara / tarjetas memoria"], "Familia": ["Botiquín básico", "Snacks para carretera", "Entretenimiento para vuelos", "Mochilas pequeñas", "Ropa de baño"]};
+  const weekdays = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  const zones = ['Todo', ...Array.from(new Set(tripData.map(d => d.zone)))];
+  const memoryStorage = {};
+
+  function safeGetItem(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+    }
+  }
+
+  function safeSetItem(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (e) {
+      memoryStorage[key] = value;
+    }
+  }
+
+  function safeRemoveItem(key) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch (e) {
+      delete memoryStorage[key];
+    }
+  }
+
+  function safeParseJson(value, fallback) {
+    try {
+      return JSON.parse(value || fallback);
+    } catch (e) {
+      return JSON.parse(fallback);
+    }
+  }
+
+  function routeUrl() {
+    const stops = ['Vancouver, BC','Parksville, BC','Ucluelet, BC','Victoria, BC','Vancouver, BC','Calgary, AB','Castle Junction, Banff, AB','Jasper National Park, AB','Calgary, AB','Vancouver, BC'];
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(stops[0]) + '&destination=' + encodeURIComponent(stops[stops.length - 1]) + '&waypoints=' + encodeURIComponent(stops.slice(1,-1).join('|')) + '&travelmode=driving';
+  }
+  document.getElementById('fullRoute').href = routeUrl();
+
+  function renderGraphicRoute() {
+    const box = document.getElementById('graphicRoute');
+    box.innerHTML = routeNodes.map((n,i) => `<div class="route-node" title="${n.meta}"><div class="emoji">${n.icon}</div><strong>${n.name}</strong><span>${n.meta}</span></div>${i < routeNodes.length - 1 ? '<div class="route-arrow">→</div>' : ''}`).join('');
+  }
+
+  window.focusStop = function (i) { window.openDay(i); };
+
+  function renderRoutePanel() {
+    const panel = document.getElementById('routePanel');
+    panel.innerHTML = '<h3 style="margin:0 0 14px">Etapas día a día</h3>' + tripData.map((d,i) => `<button class="stop" onclick="window.focusStop(${i})"><div class="stop-num">${d.icon}</div><div><h3>${d.label} · ${d.place}</h3><p>${d.hotel} · ${d.type}</p></div></button>`).join('');
+  }
+
+  function renderTimeline() {
+    document.getElementById('stayTimeline').innerHTML = stays.map(s => `<div class="time-card"><div class="time-icon">${s.icon}</div><b>${s.title}</b><span>${s.dates}<br>${s.hotel}<br><strong>${s.nights}</strong></span></div>`).join('');
+  }
+
+  function renderFilters() {
+    document.getElementById('filters').innerHTML = zones.map((z,i) => `<button class="chip ${i===0?'active':''}" data-zone="${z}">${z}</button>`).join('');
+    document.getElementById('filters').addEventListener('click', event => {
+      const btn = event.target.closest('.chip'); if (!btn) return;
+      document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); renderCalendar(btn.dataset.zone);
+    });
+  }
+
+  function renderCalendar(zone = 'Todo') {
+    const el = document.getElementById('calendar'); el.innerHTML = '';
+    weekdays.forEach(w => el.insertAdjacentHTML('beforeend', `<div class="weekday">${w}</div>`));
+    for (let i=0; i<4; i++) el.insertAdjacentHTML('beforeend','<div class="empty"></div>');
+    tripData.forEach((d,i) => {
+      if (zone !== 'Todo' && d.zone !== zone) return;
+      el.insertAdjacentHTML('beforeend', `<button class="day" onclick="window.openDay(${i})"><div class="day-img" style="background-image:url('${d.photo}')"><div class="day-date"><b>${d.day}</b><span>${d.month}</span></div></div><div class="day-body"><div class="day-place">${d.place}</div><div class="day-hotel">${d.hotel}</div><span class="badge">${d.icon} ${d.type} · Ver detalle</span></div></button>`);
+    });
+  }
+
+  function renderLegs() {
+    document.getElementById('legs').innerHTML = routeLegs.map(l => `<div class="leg"><div><small>${l.mode}</small><strong>${l.from} → ${l.to}</strong></div><em>${l.distance} · ${l.time}</em></div>`).join('');
+  }
+
+  function renderGallery() {
+    const picks = [tripData[0], tripData[2], tripData[8], tripData[10], tripData[13], tripData[15]];
+    document.getElementById('gallery').innerHTML = picks.map((d,i) => `<div class="photo-card" onclick="window.openDay(${i===0?0:i===1?2:i===2?8:i===3?10:i===4?13:15})" style="background-image:url('${d.photo}')"><span>${d.place}</span></div>`).join('');
+  }
+
+  function renderChecklist() {
+    const saved = safeParseJson(safeGetItem('canadaTripChecklistV3Pro'), '{}');
+    const box = document.getElementById('checklistBox');
+    box.innerHTML = Object.entries(checklist).map(([group, items]) => `<div class="check-card"><h3>${group}</h3>${items.map((item, idx) => { const key = group + '::' + item; return `<label class="check"><input type="checkbox" data-key="${key}" ${saved[key] ? 'checked' : ''}><span>${item}</span></label>`; }).join('')}</div>`).join('');
+    box.addEventListener('change', event => {
+      const input = event.target.closest('input[type="checkbox"]'); if (!input) return;
+      const current = safeParseJson(safeGetItem('canadaTripChecklistV3Pro'), '{}');
+      current[input.dataset.key] = input.checked;
+      safeSetItem('canadaTripChecklistV3Pro', JSON.stringify(current));
+    });
+  }
+
+  document.getElementById('resetChecklist').addEventListener('click', () => { safeRemoveItem('canadaTripChecklistV3Pro'); renderChecklist(); });
+
+  const drawer = document.getElementById('drawer');
+  window.openDay = function (i) {
+    const d = tripData[i];
+    document.getElementById('sheetHero').style.backgroundImage = `url('${d.photo}')`;
+    document.getElementById('sheetTitle').textContent = `${d.label} · ${d.place}`;
+    document.getElementById('sheetMeta').textContent = `${d.date} · ${d.zone} · ${d.type}`;
+    document.getElementById('sheetPlace').textContent = d.place;
+    document.getElementById('sheetHotel').textContent = d.hotel;
+    document.getElementById('sheetHotelWeb').href = d.hotelWeb;
+    document.getElementById('sheetHotelMap').href = d.hotelMap;
+    document.getElementById('sheetNavigate').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(d.place);
+    document.getElementById('sheetActivity').textContent = d.activity;
+    document.getElementById('sheetInterests').innerHTML = d.interests.map(x => `<li>${x}</li>`).join('');
+    drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+  };
+
+  function closeDrawer() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+  document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+  drawer.addEventListener('click', event => { if (event.target === drawer) closeDrawer(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDrawer(); });
+
+  renderGraphicRoute(); renderRoutePanel(); renderTimeline(); renderFilters(); renderCalendar(); renderLegs(); renderGallery(); renderChecklist();
+});
+</script>
+</body>
+</html>
